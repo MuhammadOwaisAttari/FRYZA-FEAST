@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FRYZA FEAST | Unfreeze Happiness, Fry Freshness!</title>
+  <meta name="description" content="FRYZA FEAST offers freshly prepared, high-quality, affordable frozen and ready-to-fry snacks in Pakistan: Classic Aloo Samosas, Chicken Vegetable Rolls, and Special Chicken Shami Kebabs." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: { DEFAULT: '#F5B82E', light: '#FCD56B', dark: '#D49A1A' },
+            orange: { DEFAULT: '#D95D24', light: '#EA7A45', dark: '#B84714' },
+            burgundy: { DEFAULT: '#6E1423', light: '#8E1F32', dark: '#4D0C17' },
+            cream: { DEFAULT: '#FFF9F0', soft: '#F7EFE2', border: '#EBDCC7' },
+            choco: { DEFAULT: '#2D1B14', muted: '#5C4338', soft: '#82675B' }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            warm: '0 14px 40px -12px rgba(45, 27, 20, 0.14)',
+            'warm-lg': '0 24px 60px -15px rgba(45, 27, 20, 0.22)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-fade-up-delay { opacity: 0; animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards; }
+    .animate-fade-up-delay-2 { opacity: 0; animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FFF9F0; }
+    ::-webkit-scrollbar-thumb { background: #D95D24; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #6E1423; }
+    .img-zoom { transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+    .group:hover .img-zoom { transform: scale(1.06); }
+    .frozen-filter { filter: brightness(1.05) saturate(0.78) contrast(0.96) hue-rotate(8deg); }
+    .img-fallback { display: none; }
+  </style>
+</head>
+<body class="bg-cream text-choco font-sans antialiased selection:bg-gold/40 selection:text-choco overflow-x-hidden">
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="bg-choco text-cream px-5 py-3 rounded-full shadow-warm-lg border border-gold/40 flex items-center gap-3 text-sm font-medium">
+      <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+      <span id="toast-message">Item added to cart!</span>
+    </div>
+  </div>
+
+  <header id="navbar" class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-cream-border transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#home" class="flex items-center gap-3 group shrink-0" aria-label="Fryza Feast Home">
+          <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="transition-transform duration-300 group-hover:scale-105">
+            <circle cx="32" cy="32" r="30" fill="#6E1423" stroke="#F5B82E" stroke-width="2.5"/>
+            <path d="M32 13L50 46C50.8 47.4 49.8 49 48.2 49H15.8C14.2 49 13.2 47.4 14 46L32 13Z" fill="#F5B82E"/>
+            <path d="M32 21L43 43H21L32 21Z" fill="#D95D24"/>
+            <path d="M32 28C35 32 36.5 35.5 35 39C34.2 41 32.5 42 32 42C31.5 42 29.8 41 29 39C27.5 35.5 29 32 32 28Z" fill="#FFF9F0"/>
+            <circle cx="32" cy="8" r="2.2" fill="#F5B82E"/>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-serif font-extrabold text-xl sm:text-2xl tracking-tight text-burgundy leading-none">
+              FRYZA <span class="text-orange">FEAST</span>
+            </span>
+            <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-choco-muted mt-1">
+              Frozen &amp; Ready-to-Fry
+            </span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-choco">
+          <a href="#home" class="hover:text-orange transition-colors">Home</a>
+          <a href="#products" class="hover:text-orange transition-colors">Our Products</a>
+          <a href="#deals" class="hover:text-orange transition-colors">Special Offers</a>
+          <a href="#about" class="hover:text-orange transition-colors">About Us</a>
+          <a href="#gallery" class="hover:text-orange transition-colors">Gallery</a>
+          <a href="#contact" class="hover:text-orange transition-colors">Contact Us</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <button onclick="openCart()" class="relative p-2.5 rounded-full bg-cream-soft hover:bg-gold/25 border border-cream-border text-choco transition-colors" aria-label="Open Shopping Cart">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            <span id="cart-badge" class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-burgundy text-cream text-[11px] font-bold flex items-center justify-center shadow-sm">0</span>
+          </button>
+
+          <a href="#products" class="hidden sm:inline-flex items-center gap-2 bg-orange hover:bg-burgundy text-cream text-sm font-bold px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all duration-300">
+            <span>Order Now</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </a>
+
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-cream-soft border border-cream-border text-choco" aria-label="Toggle Menu">
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="lg:hidden hidden bg-cream border-t border-cream-border shadow-warm">
+      <div class="px-4 py-4 space-y-2 text-sm font-semibold text-choco">
+        <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-cream-soft">Home</a>
+        <a href="#products" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-cream-soft">Our Products</a>
+        <a href="#deals" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-cream-soft">Special Offers</a>
+        <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-cream-soft">About Us</a>
+        <a href="#gallery" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-cream-soft">Gallery</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-cream-soft">Contact Us</a>
+        <button onclick="toggleMobileMenu(); openCart();" class="w-full mt-2 bg-orange text-cream font-bold py-3 rounded-xl flex items-center justify-center gap-2">
+          Order Now / View Cart
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section id="home" class="relative min-h-[84vh] flex items-center overflow-hidden bg-choco">
+    <img
+      src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1920&q=85"
+      onerror="this.src='https://placehold.co/1920x1080/2D1B14/F5B82E?text=FRYZA+FEAST+Snacks'"
+      alt="Golden crispy samosas, rolls, and shami kebabs platter"
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-70 scale-105"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-choco/95 via-choco/80 to-burgundy/40"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-choco/80 via-transparent to-transparent"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+      <div class="max-w-2xl">
+        <div class="animate-fade-up inline-flex items-center gap-2 bg-gold/20 border border-gold/50 text-gold px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide mb-6 backdrop-blur-sm">
+          <span>✨</span>
+          <span>Unfreeze Happiness, Fry Freshness!</span>
+        </div>
+
+        <h1 class="animate-fade-up-delay font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold text-cream leading-[1.12] tracking-tight">
+          Delicious Moments Begin with <span class="text-gold">Fryza Feast!</span>
+        </h1>
+
+        <p class="animate-fade-up-delay-2 mt-6 text-base sm:text-lg text-cream/90 leading-relaxed max-w-xl">
+          Discover delicious, freshly prepared frozen snacks at prices you'll love. Simply fry, serve and enjoy your favourite flavours with family and friends.
+        </p>
+
+        <div class="animate-fade-up-delay-2 mt-9 flex flex-col sm:flex-row gap-4">
+          <a href="#products" class="inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-light text-choco font-bold px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 text-sm sm:text-base">
+            <span>Explore Our Products</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </a>
+          <button onclick="openCart()" class="inline-flex items-center justify-center gap-2 bg-orange hover:bg-orange-dark text-cream font-bold px-8 py-4 rounded-full border border-cream/20 shadow-lg hover:shadow-xl transition-all duration-300 text-sm sm:text-base">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            <span>Order Online</span>
+          </button>
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-cream/15 grid grid-cols-3 gap-4 max-w-lg text-cream">
+          <div>
+            <p class="font-serif text-xl sm:text-2xl font-bold text-gold">3 Classic</p>
+            <p class="text-xs text-cream/75">Signature Varieties</p>
+          </div>
+          <div>
+            <p class="font-serif text-xl sm:text-2xl font-bold text-gold">100%</p>
+            <p class="text-xs text-cream/75">Ready-to-Fry Fresh</p>
+          </div>
+          <div>
+            <p class="font-serif text-xl sm:text-2xl font-bold text-gold">PKR</p>
+            <p class="text-xs text-cream/75">Pack of 12 Value</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="py-20 sm:py-24 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-orange bg-orange/10 px-4 py-1.5 rounded-full">
+          Our Signature Menu
+        </span>
+        <h2 class="mt-4 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-burgundy">
+          Freshly Prepared Frozen Snacks
+        </h2>
+        <p class="mt-4 text-choco-muted text-sm sm:text-base leading-relaxed">
+          Hand-crafted with traditional spices and sold in convenient 12-packs, ready to fry in minutes. Use the 📷 button on any card to load your exact product photo.
+        </p>
+        <p class="mt-2 text-xs text-choco-soft italic">
+          * Prices below are per Pack of 12 and editable via the "Manage Store" editor in the footer.
+        </p>
+      </div>
+
+      <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8"></div>
+    </div>
+  </section>
+
+  <section id="deals" class="py-20 bg-burgundy text-cream relative overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-orange/20 blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-gold bg-gold/15 border border-gold/30 px-4 py-1.5 rounded-full">
+          Best Prices &amp; Special Deals
+        </span>
+        <h2 class="mt-4 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-cream">
+          Amazing Taste. <span class="text-gold">Unbeatable Prices!</span>
+        </h2>
+        <p id="deals-subtitle" class="mt-4 text-cream/85 text-sm sm:text-base">
+          Placeholder promotional bundles — edit prices and custom offers anytime in the Store Manager.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-cream text-choco rounded-3xl p-7 shadow-warm flex flex-col justify-between border border-gold/30">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-orange bg-orange/10 px-3 py-1 rounded-full">Pack of 12</span>
+            <h3 class="mt-4 font-serif text-2xl font-bold text-burgundy">Affordable 12-Packs</h3>
+            <p class="mt-2 text-sm text-choco-muted leading-relaxed">
+              Aloo Samosas (Unfried) Rs. 360, Chicken Vegetable Rolls Rs. 600, and Chicken Shami Kebabs Rs. 400 per 12-pack.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-cream-border flex items-center justify-between">
+            <span id="deal-text-1" class="text-xs font-semibold text-choco-soft">Rs. 360 – Rs. 600 / Pack</span>
+            <a href="#products" class="text-sm font-bold text-orange hover:text-burgundy">Shop Now →</a>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-orange to-orange-dark text-cream rounded-3xl p-7 shadow-warm-lg flex flex-col justify-between border-2 border-gold relative">
+          <div class="absolute -top-3 right-6 bg-gold text-choco text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+            Popular Bundle
+          </div>
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-cream bg-choco/25 px-3 py-1 rounded-full">Family Package</span>
+            <h3 class="mt-4 font-serif text-2xl font-bold">Family Snack Packages</h3>
+            <p class="mt-2 text-sm text-cream/90 leading-relaxed">
+              Stock your freezer with multiple 12-packs of samosas, chicken vegetable rolls, and ticky-style shami kebabs.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-cream/20 flex items-center justify-between">
+            <span id="deal-text-2" class="text-xs font-semibold text-gold-light">Custom Bundle Offer</span>
+            <a href="#products" class="text-sm font-bold text-gold hover:underline">Order Bundle →</a>
+          </div>
+        </div>
+
+        <div class="bg-cream text-choco rounded-3xl p-7 shadow-warm flex flex-col justify-between border border-gold/30">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-burgundy bg-burgundy/10 px-3 py-1 rounded-full">Mixed Combos</span>
+            <h3 class="mt-4 font-serif text-2xl font-bold text-burgundy">Mixed Snack Combinations</h3>
+            <p class="mt-2 text-sm text-choco-muted leading-relaxed">
+              Mix and match Aloo Samosas, Chicken Vegetable Rolls, and Chicken Shami Kebabs for gatherings.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-cream-border flex items-center justify-between">
+            <span id="deal-text-3" class="text-xs font-semibold text-choco-soft">Editable Combo Offer</span>
+            <a href="#contact" class="text-sm font-bold text-orange hover:text-burgundy">Inquire →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 bg-choco/40 border border-gold/40 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 backdrop-blur-sm">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-gold">Bulk-Order Discounts &amp; Events</span>
+          <h3 class="font-serif text-2xl font-bold text-cream mt-1">Planning a Dawat, Party, or Office Lunch?</h3>
+          <p class="text-sm text-cream/85 mt-1">Contact us on WhatsApp for custom bulk quantities and special promotional deals.</p>
+        </div>
+        <button onclick="openWhatsAppInquiry('Hi Fryza Feast! I would like to inquire about Bulk-Order Discounts and Mixed Snack Packages.')" class="shrink-0 bg-gold hover:bg-gold-light text-choco font-bold px-7 py-3.5 rounded-full shadow-lg transition-all text-sm">
+          Ask About Bulk Deals
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-cream-soft">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-orange">Why Fryza Feast</span>
+        <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-bold text-burgundy">Crafted With Care, Ready in Minutes</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-cream rounded-3xl p-7 border border-cream-border shadow-warm hover:-translate-y-1 transition-transform">
+          <div class="w-12 h-12 rounded-2xl bg-gold/25 text-burgundy flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-choco">Freshly Prepared</h3>
+          <p class="mt-2 text-sm text-choco-muted leading-relaxed">Carefully prepared snacks using selected ingredients and balanced spices.</p>
+        </div>
+
+        <div class="bg-cream rounded-3xl p-7 border border-cream-border shadow-warm hover:-translate-y-1 transition-transform">
+          <div class="w-12 h-12 rounded-2xl bg-orange/15 text-orange flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-choco">Affordable Prices</h3>
+          <p class="mt-2 text-sm text-choco-muted leading-relaxed">Delicious snacks at budget-friendly prices designed for everyday enjoyment.</p>
+        </div>
+
+        <div class="bg-cream rounded-3xl p-7 border border-cream-border shadow-warm hover:-translate-y-1 transition-transform">
+          <div class="w-12 h-12 rounded-2xl bg-burgundy/10 text-burgundy flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-choco">Quality You Can Trust</h3>
+          <p class="mt-2 text-sm text-choco-muted leading-relaxed">Attention to preparation, hygienic packaging, and consistent product quality.</p>
+        </div>
+
+        <div class="bg-cream rounded-3xl p-7 border border-cream-border shadow-warm hover:-translate-y-1 transition-transform">
+          <div class="w-12 h-12 rounded-2xl bg-gold/25 text-choco flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-choco">Easy Ordering</h3>
+          <p class="mt-2 text-sm text-choco-muted leading-relaxed">Convenient ordering right through the website cart and instant WhatsApp checkout.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. About Fryza Feast WITH EDITABLE PHOTO -->
+  <section id="about" class="py-20 sm:py-24 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div class="relative">
+          <div class="absolute -inset-4 bg-gradient-to-tr from-gold/30 to-orange/20 rounded-[2.5rem] -rotate-2"></div>
+          <div class="relative rounded-[2rem] w-full h-[380px] sm:h-[460px] overflow-hidden shadow-warm-lg bg-gradient-to-br from-choco via-burgundy to-choco">
+            <img
+              id="about-img"
+              src=""
+              onerror="productImgError(this)"
+              alt="Appetizing traditional South Asian snacks prepared by Fryza Feast"
+              class="w-full h-full object-cover img-zoom"
+            />
+            <button onclick="promptAboutPhoto()" class="absolute top-4 right-4 z-20 bg-cream/95 hover:bg-gold text-choco text-[11px] font-bold px-3 py-1.5 rounded-full border border-cream-border shadow-md transition-colors" title="Set About photo">
+              📷 Your photo
+            </button>
+            <span id="about-saved-badge" class="absolute bottom-4 left-4 z-20 bg-green-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow hidden">✅ Photo saved</span>
+            <div id="about-fallback" class="img-fallback absolute inset-0 flex-col items-center justify-center gap-3 p-4 text-center text-cream">
+              <span class="text-4xl">📷</span>
+              <p class="text-xs font-semibold">About photo not loaded</p>
+              <button onclick="promptAboutPhoto()" class="bg-gold hover:bg-gold-light text-choco font-bold px-4 py-2 rounded-full text-xs shadow-md transition-colors">
+                Choose your photo
+              </button>
+              <p class="text-[10px] text-cream/70 max-w-[200px]">Select the About Fryza Feast image from your device</p>
+            </div>
+          </div>
+          <div class="relative sm:absolute sm:-bottom-6 sm:right-6 mt-4 sm:mt-0 bg-burgundy text-cream p-5 rounded-2xl shadow-warm-lg border border-gold/40 max-w-xs">
+            <p class="font-serif text-lg font-bold text-gold">Homemade Taste.</p>
+            <p class="text-xs text-cream/85 mt-1">Zero stress in the kitchen — just heat oil, fry golden, and serve happiness.</p>
+          </div>
+        </div>
+
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-orange">About Fryza Feast</span>
+          <h2 class="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-burgundy leading-tight">
+            Bringing Flavour, Quality &amp; Happiness Home
+          </h2>
+          <p class="mt-6 text-choco-muted text-base sm:text-lg leading-relaxed">
+            At Fryza Feast, we believe delicious food should be convenient and affordable. Our goal is to bring flavour, quality and happiness to every home through our carefully prepared frozen snacks. From traditional aloo samosas to crispy chicken vegetable rolls and ticky-style chicken shami kebabs, we make snack time easier and more enjoyable.
+          </p>
+
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-cream-soft rounded-2xl p-4 border border-cream-border text-center">
+              <p class="font-serif font-bold text-burgundy text-lg">Delicious</p>
+              <p class="text-xs text-choco-soft mt-0.5">Traditional Spices</p>
+            </div>
+            <div class="bg-cream-soft rounded-2xl p-4 border border-cream-border text-center">
+              <p class="font-serif font-bold text-orange text-lg">Premium</p>
+              <p class="text-xs text-choco-soft mt-0.5">Careful Packaging</p>
+            </div>
+            <div class="bg-cream-soft rounded-2xl p-4 border border-cream-border text-center">
+              <p class="font-serif font-bold text-choco text-lg">Affordable</p>
+              <p class="text-xs text-choco-soft mt-0.5">Everyday Value</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. PREMIUM FOOD GALLERY — EXACTLY 5 IMAGES, EACH EDITABLE -->
+  <section id="gallery" class="py-20 bg-cream-soft">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-orange">Food Gallery</span>
+        <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-bold text-burgundy">Crisp, Golden &amp; Irresistible</h2>
+        <p class="mt-3 text-sm sm:text-base text-choco-muted">5 photos — click 📷 on any image to choose and save your own photo permanently.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4" id="gallery-grid"></div>
+    </div>
+  </section>
+
+  <section id="reviews" class="py-20 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-orange">Customer Feedback</span>
+        <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-bold text-burgundy">What Our Customers Say</h2>
+        <p class="mt-3 text-xs sm:text-sm text-choco-soft">
+          * Below are clearly labelled sample placeholders until genuine customer reviews are published.
+        </p>
+      </div>
+
+      <div id="reviews-list" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12"></div>
+
+      <div class="max-w-2xl mx-auto bg-cream-soft border border-cream-border rounded-3xl p-6 sm:p-8 shadow-warm">
+        <h3 class="font-serif text-2xl font-bold text-burgundy text-center">Share Your Experience</h3>
+        <p class="text-xs text-choco-muted text-center mt-1">Tried Fryza Feast snacks? Preview adding your review below.</p>
+        <form onsubmit="submitReview(event)" class="mt-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input id="rev-name" type="text" required placeholder="Your Name" class="w-full px-4 py-3 rounded-xl bg-cream border border-cream-border text-sm focus:outline-none focus:border-orange" />
+            <select id="rev-product" class="w-full px-4 py-3 rounded-xl bg-cream border border-cream-border text-sm focus:outline-none focus:border-orange">
+              <option value="Classic Aloo Samosas">Classic Aloo Samosas</option>
+              <option value="Chicken Vegetable Rolls">Chicken Vegetable Rolls</option>
+              <option value="Special Chicken Shami Kebabs">Special Chicken Shami Kebabs</option>
+            </select>
+          </div>
+          <textarea id="rev-text" rows="3" required placeholder="Write your honest feedback..." class="w-full px-4 py-3 rounded-xl bg-cream border border-cream-border text-sm focus:outline-none focus:border-orange"></textarea>
+          <button type="submit" class="w-full bg-burgundy hover:bg-orange text-cream font-bold py-3.5 rounded-xl transition-colors text-sm">
+            Post Review Preview
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-20 bg-cream-soft border-t border-cream-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-cream rounded-[2.5rem] border border-cream-border shadow-warm overflow-hidden grid grid-cols-1 lg:grid-cols-5">
+        <div class="lg:col-span-2 bg-burgundy text-cream p-8 sm:p-10 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Contact Us</span>
+            <h2 class="mt-3 font-serif text-3xl font-bold">Ready to Stock Your Freezer?</h2>
+            <p class="mt-3 text-sm text-cream/85 leading-relaxed">
+              Reach out for orders, mixed snack boxes, or bulk event catering across Karachi.
+            </p>
+          </div>
+
+          <div class="mt-8 space-y-4 text-sm">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-gold/20 text-gold flex items-center justify-center shrink-0">📱</span>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-cream/60">WhatsApp &amp; Phone</p>
+                <p id="contact-phone-display" class="font-semibold">+92 330 8156144</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-gold/20 text-gold flex items-center justify-center shrink-0">✉️</span>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-cream/60">Email</p>
+                <p id="contact-email-display" class="font-semibold">mowaisowai@gmail.com</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-gold/20 text-gold flex items-center justify-center shrink-0">📍</span>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-cream/60">Location</p>
+                <p id="contact-location-display" class="font-semibold">Karachi, Pakistan</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 p-8 sm:p-10 flex flex-col justify-center">
+          <h3 class="font-serif text-2xl font-bold text-choco">Order Directly on WhatsApp</h3>
+          <p class="mt-2 text-sm text-choco-muted leading-relaxed">
+            Have a question about pack sizes, ingredients, or delivery timings? Send us a quick message and we'll get right back to you.
+          </p>
+          <div class="mt-6 flex flex-col sm:flex-row gap-4">
+            <button onclick="openWhatsAppInquiry('Assalam-o-Alaikum Fryza Feast! I would like to place an order or ask about your frozen snacks menu.')" class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold px-7 py-4 rounded-full shadow-md transition-all text-sm">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+              <span>Chat on WhatsApp</span>
+            </button>
+            <button onclick="openAdminModal()" class="inline-flex items-center justify-center gap-2 bg-cream-soft hover:bg-gold/25 border border-cream-border text-choco font-bold px-7 py-4 rounded-full transition-all text-sm">
+              <span>Manage Store / Edit Contact</span>
+            </button>
+          </div>
+          <p class="mt-4 text-xs text-choco-soft">
+            Tip: click <strong>📷 Your photo</strong> on Products, About, or any of the 5 Gallery images to load your exact photo. It is compressed and saved permanently.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-choco text-cream/90 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-cream/10">
+        <div>
+          <div class="flex items-center gap-3">
+            <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="30" fill="#6E1423" stroke="#F5B82E" stroke-width="2.5"/>
+              <path d="M32 13L50 46C50.8 47.4 49.8 49 48.2 49H15.8C14.2 49 13.2 47.4 14 46L32 13Z" fill="#F5B82E"/>
+              <path d="M32 21L43 43H21L32 21Z" fill="#D95D24"/>
+              <path d="M32 28C35 32 36.5 35.5 35 39C34.2 41 32.5 42 32 42C31.5 42 29.8 41 29 39C27.5 35.5 29 32 32 28Z" fill="#FFF9F0"/>
+            </svg>
+            <span class="font-serif font-extrabold text-xl text-cream">FRYZA <span class="text-gold">FEAST</span></span>
+          </div>
+          <p class="mt-3 text-xs font-semibold tracking-wider text-gold uppercase">Unfreeze Happiness, Fry Freshness!</p>
+          <p class="mt-3 text-sm text-cream/70 leading-relaxed">
+            Freshly prepared, high-quality, affordable frozen snacks you can conveniently fry at home.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-serif font-bold text-gold text-base mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm text-cream/75">
+            <li><a href="#home" class="hover:text-gold transition-colors">Home</a></li>
+            <li><a href="#products" class="hover:text-gold transition-colors">Our Products</a></li>
+            <li><a href="#deals" class="hover:text-gold transition-colors">Special Offers</a></li>
+            <li><a href="#about" class="hover:text-gold transition-colors">About Us</a></li>
+            <li><a href="#gallery" class="hover:text-gold transition-colors">Gallery</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif font-bold text-gold text-base mb-4">Our Snacks</h4>
+          <ul class="space-y-2.5 text-sm text-cream/75">
+            <li><a href="#products" class="hover:text-gold transition-colors">Classic Aloo Samosas (Rs. 360 / 12 Pack)</a></li>
+            <li><a href="#products" class="hover:text-gold transition-colors">Chicken Vegetable Rolls (Rs. 600 / 12 Pack)</a></li>
+            <li><a href="#products" class="hover:text-gold transition-colors">Special Chicken Shami Kebabs (Rs. 400 / 12 Pack)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif font-bold text-gold text-base mb-4">Store Management</h4>
+          <p class="text-sm text-cream/70 mb-4">Update prices, pack sizes, deals, and WhatsApp number directly in your browser.</p>
+          <button onclick="openAdminModal()" class="inline-flex items-center gap-2 bg-cream/10 hover:bg-gold hover:text-choco border border-cream/20 text-cream text-xs font-bold px-4 py-2.5 rounded-full transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span>Manage Store</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-cream/55 gap-2">
+        <p>&copy; <span id="year"></span> FRYZA FEAST. All rights reserved.</p>
+        <p>Delicious Food. Premium Quality. Affordable Prices.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cart-overlay" onclick="closeCart()" class="fixed inset-0 bg-choco/60 backdrop-blur-sm z-[60] hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream shadow-warm-lg z-[70] translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-6 py-5 bg-burgundy text-cream flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-xl font-bold">Your Snack Cart</h3>
+        <p class="text-xs text-cream/75">Review items &amp; checkout via WhatsApp</p>
+      </div>
+      <button onclick="closeCart()" class="p-2 rounded-full hover:bg-cream/10 text-cream" aria-label="Close Cart">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+    <div class="border-t border-cream-border bg-cream-soft p-6 space-y-4">
+      <div class="flex items-center justify-between text-base font-bold text-choco">
+        <span>Subtotal</span>
+        <span id="cart-subtotal" class="text-burgundy text-lg">PKR 0</span>
+      </div>
+
+      <form id="checkout-form" onsubmit="placeWhatsAppOrder(event)" class="space-y-2.5">
+        <input id="cust-name" type="text" required placeholder="Customer Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-cream-border text-sm focus:outline-none focus:border-orange" />
+        <input id="cust-phone" type="tel" required placeholder="Contact Number (e.g. 03XX-XXXXXXX) *" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-cream-border text-sm focus:outline-none focus:border-orange" />
+        <input id="cust-address" type="text" required placeholder="Delivery Address *" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-cream-border text-sm focus:outline-none focus:border-orange" />
+        <textarea id="cust-notes" rows="2" placeholder="Order Notes (optional)" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-cream-border text-sm focus:outline-none focus:border-orange"></textarea>
+        <button type="submit" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-3.5 rounded-xl shadow-md flex items-center justify-center gap-2 transition-colors text-sm">
+          <span>Place Order on WhatsApp</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <div id="confirm-modal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-choco/70 backdrop-blur-sm p-4">
+    <div class="bg-cream rounded-3xl max-w-md w-full p-8 text-center shadow-warm-lg border border-gold/40">
+      <div class="w-16 h-16 mx-auto rounded-full bg-gold/25 text-burgundy flex items-center justify-center text-3xl mb-4">✓</div>
+      <h3 class="font-serif text-2xl font-bold text-burgundy">Order Prepared!</h3>
+      <p class="mt-2 text-sm text-choco-muted leading-relaxed">
+        Your formatted order has been opened in WhatsApp. Please tap send to confirm with Fryza Feast.
+      </p>
+      <button onclick="closeConfirmModal()" class="mt-6 w-full bg-burgundy hover:bg-orange text-cream font-bold py-3 rounded-xl transition-colors text-sm">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-[90] hidden items-center justify-center bg-choco/90 backdrop-blur-sm p-4">
+    <button onclick="closeLightbox()" class="absolute top-6 right-6 text-cream bg-choco/60 hover:bg-orange p-2.5 rounded-full" aria-label="Close Lightbox">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+    <div class="max-w-3xl w-full" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[78vh] object-contain rounded-2xl shadow-2xl" />
+      <p id="lightbox-caption" class="text-center text-cream font-serif text-lg mt-4"></p>
+    </div>
+  </div>
+
+  <div id="admin-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-choco/75 backdrop-blur-sm p-4">
+    <div class="bg-cream rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-warm-lg border border-gold/40 overflow-hidden">
+      <div class="px-6 py-4 bg-burgundy text-cream flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-xl font-bold">Manage Store Settings</h3>
+          <p class="text-xs text-cream/75">Edits are saved in your browser (localStorage + IndexedDB) instantly.</p>
+        </div>
+        <button onclick="closeAdminModal()" class="p-2 rounded-full hover:bg-cream/10 text-cream">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-choco-soft mb-1">WhatsApp Number (with country code)</label>
+            <input id="admin-whatsapp" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-soft border border-cream-border text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-choco-soft mb-1">Display Phone</label>
+            <input id="admin-phone" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-soft border border-cream-border text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-choco-soft mb-1">Email Address</label>
+            <input id="admin-email" type="email" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-soft border border-cream-border text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-choco-soft mb-1">Business Location</label>
+            <input id="admin-location" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-soft border border-cream-border text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-serif font-bold text-burgundy text-lg mb-3">Edit Product Prices &amp; Photos</h4>
+          <div id="admin-products-list" class="space-y-3"></div>
+        </div>
+
+        <div>
+          <h4 class="font-serif font-bold text-burgundy text-lg mb-3">Edit About Photo &amp; 5 Gallery Photos</h4>
+          <div id="admin-media-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-cream-soft border-t border-cream-border flex items-center justify-between gap-3">
+        <button onclick="resetStoreDefaults()" class="text-xs font-bold text-choco-soft hover:text-burgundy underline">Reset Defaults</button>
+        <div class="flex gap-3">
+          <button onclick="closeAdminModal()" class="px-5 py-2.5 rounded-xl border border-cream-border text-sm font-semibold text-choco">Cancel</button>
+          <button onclick="saveAdminSettings()" class="px-6 py-2.5 rounded-xl bg-orange hover:bg-burgundy text-cream text-sm font-bold">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'fryza_feast_store_v10';
+    const LEGACY_KEYS = ['fryza_feast_store_v9', 'fryza_feast_store_v8', 'fryza_feast_store_v7', 'fryza_feast_store_v6', 'fryza_feast_store_v5', 'fryza_feast_store_v4'];
+    const PRODUCT_IDS = {
+      SAMOSAS: 'aloo-samosas',
+      ROLLS: 'vegetable-rolls',
+      KEBABS: 'chicken-shami-kebabs'
+    };
+    const ABOUT_ID = 'about-page';
+    const GALLERY_IDS = ['gallery-1', 'gallery-2', 'gallery-3', 'gallery-4', 'gallery-5'];
+
+    const DEFAULT_ABOUT_IMG = 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=1000&q=85';
+    const DEFAULT_GALLERY_IMGS = [
+      'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=800&q=80'
+    ];
+
+    const DEFAULT_STORE = {
+      whatsappNumber: '923308156144',
+      phoneDisplay: '+92 330 8156144',
+      email: 'mowaisowai@gmail.com',
+      location: 'Karachi, Pakistan',
+      aboutImg: DEFAULT_ABOUT_IMG,
+      gallery: [
+        { id: 'gallery-1', caption: 'Golden Classic Aloo Samosas', img: DEFAULT_GALLERY_IMGS[0] },
+        { id: 'gallery-2', caption: 'Crispy Chicken Vegetable Rolls', img: DEFAULT_GALLERY_IMGS[1] },
+        { id: 'gallery-3', caption: 'Ticky-Style Chicken Shami Kebabs', img: DEFAULT_GALLERY_IMGS[2] },
+        { id: 'gallery-4', caption: 'Mixed Snack Platter Serving', img: DEFAULT_GALLERY_IMGS[3] },
+        { id: 'gallery-5', caption: 'Ready-to-Fry Party Preparation', img: DEFAULT_GALLERY_IMGS[4] }
+      ],
+      products: [
+        {
+          id: PRODUCT_IDS.SAMOSAS,
+          name: 'Classic Aloo Samosas',
+          packLabel: 'Pack of 12 (Unfried)',
+          priceUnit: 'Rs. 360 / 12 Pack',
+          description: 'Enjoy delicious traditional samosas filled with flavourful potatoes and carefully selected spices, wrapped in a perfectly shaped samosa pastry.',
+          features: ['Traditional potato filling', 'Deliciously seasoned', 'Perfect triangular shape', 'Pack of 12 unfried'],
+          basePrice: 360,
+          friedImg: 'classic-aloo-samosas.jpg',
+          frozenImg: 'classic-aloo-samosas.jpg'
+        },
+        {
+          id: PRODUCT_IDS.ROLLS,
+          name: 'Chicken Vegetable Rolls',
+          packLabel: 'Pack of 12',
+          priceUnit: 'Rs. 600 / 12 Pack',
+          description: 'Delicious golden rolls filled with a tasty combination of chicken, vegetables and aromatic seasoning, carefully wrapped for a satisfying snack experience.',
+          features: ['Chicken & vegetable filling', 'Freshly prepared', 'Carefully wrapped', 'Frozen and ready to fry'],
+          basePrice: 600,
+          friedImg: 'chicken-vegetable-rolls.jpg',
+          frozenImg: 'chicken-vegetable-rolls.jpg'
+        },
+        {
+          id: PRODUCT_IDS.KEBABS,
+          name: 'Special Chicken Shami Kebabs',
+          packLabel: 'Pack of 12',
+          priceUnit: 'Rs. 400 / 12 Pack',
+          description: 'Classic round flat ticky-style chicken shami kebabs prepared with chicken, lentils and traditional spices for a rich, satisfying flavour.',
+          features: ['Chicken and lentil patty', 'Round flat ticky shape', 'Traditional seasoning', 'Frozen and ready to fry'],
+          basePrice: 400,
+          friedImg: 'chicken-shami-kebabs.jpg',
+          frozenImg: 'chicken-shami-kebabs.jpg'
+        }
+      ]
+    };
+
+    const PACK_SIZES = [ { label: 'Pack of 12', multiplier: 1.0 } ];
+
+    let store = loadStore();
+    let cart = [];
+    const cardState = {};
+    store.products.forEach(p => {
+      cardState[p.id] = { mode: 'fried', packIndex: 0, qty: 1 };
+    });
+
+    const reviews = [
+      { name: 'Sample Review Placeholder', product: 'Classic Aloo Samosas', text: 'Customer feedback will appear here once genuine reviews are submitted.', isPlaceholder: true },
+      { name: 'Sample Review Placeholder', product: 'Chicken Vegetable Rolls', text: 'Share your thoughts on freshness, crispiness, and delivery experience.', isPlaceholder: true },
+      { name: 'Sample Review Placeholder', product: 'Special Chicken Shami Kebabs', text: 'Use the "Share Your Experience" form below to preview adding a review.', isPlaceholder: true }
+    ];
+
+    /* ============================================================
+       INDEXEDDB FOR RELIABLE LARGE IMAGE STORAGE
+       ============================================================ */
+    const IDB_NAME = 'fryza_feast_images_db';
+    const IDB_STORE = 'photos';
+    let dbPromise = null;
+
+    function openImageDB() {
+      if (!('indexedDB' in window)) return Promise.resolve(null);
+      if (dbPromise) return dbPromise;
+      dbPromise = new Promise((resolve) => {
+        try {
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains(IDB_STORE)) {
+              req.result.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+      return dbPromise;
+    }
+
+    async function idbGetPhoto(key) {
+      const db = await openImageDB();
+      if (!db) return null;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+    }
+
+    async function idbSetPhoto(key, dataUrl) {
+      const db = await openImageDB();
+      if (!db) return false;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(dataUrl, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (e) { resolve(false); }
+      });
+    }
+
+    /* ============================================================
+       LOAD / SAVE STORE
+       ============================================================ */
+    function loadStore() {
+      try {
+        let saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) {
+          for (const k of LEGACY_KEYS) {
+            const old = localStorage.getItem(k);
+            if (old) { saved = old; break; }
+          }
+        }
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          const merged = JSON.parse(JSON.stringify(DEFAULT_STORE));
+          if (parsed.whatsappNumber) merged.whatsappNumber = parsed.whatsappNumber;
+          if (parsed.phoneDisplay) merged.phoneDisplay = parsed.phoneDisplay;
+          if (parsed.email) merged.email = parsed.email;
+          if (parsed.location) merged.location = parsed.location;
+          if (parsed.aboutImg && parsed.aboutImg.startsWith('data:image')) merged.aboutImg = parsed.aboutImg;
+          if (Array.isArray(parsed.gallery)) {
+            parsed.gallery.forEach((sg, i) => {
+              if (merged.gallery[i]) {
+                if (sg.caption) merged.gallery[i].caption = sg.caption;
+                if (sg.img && sg.img.startsWith('data:image')) merged.gallery[i].img = sg.img;
+              }
+            });
+          }
+          if (Array.isArray(parsed.products)) {
+            parsed.products.forEach(sp => {
+              let mp = merged.products.find(x => x.id === sp.id);
+              if (!mp) {
+                const n = (sp.name || '').toLowerCase();
+                if (n.includes('samosa')) mp = merged.products[0];
+                else if (n.includes('roll')) mp = merged.products[1];
+                else if (n.includes('kebab') || n.includes('shami')) mp = merged.products[2];
+              }
+              if (mp) {
+                if (Number(sp.basePrice) > 0) mp.basePrice = Number(sp.basePrice);
+                if (sp.friedImg && sp.friedImg.startsWith('data:image')) mp.friedImg = sp.friedImg;
+                if (sp.frozenImg && sp.frozenImg.startsWith('data:image')) mp.frozenImg = sp.frozenImg;
+              }
+            });
+          }
+          return merged;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STORE));
+    }
+
+    function saveStore() {
+      try {
+        const toSave = JSON.parse(JSON.stringify(store));
+        const str = JSON.stringify(toSave);
+        if (str.length < 2000000) {
+          localStorage.setItem(STORAGE_KEY, str);
+        } else {
+          toSave.products.forEach(p => {
+            if (p.friedImg && p.friedImg.startsWith('data:')) p.friedImg = 'classic-aloo-samosas.jpg';
+            if (p.frozenImg && p.frozenImg.startsWith('data:')) p.frozenImg = 'classic-aloo-samosas.jpg';
+          });
+          if (toSave.aboutImg && toSave.aboutImg.startsWith('data:')) toSave.aboutImg = DEFAULT_ABOUT_IMG;
+          toSave.gallery.forEach((g, i) => {
+            if (g.img && g.img.startsWith('data:')) g.img = DEFAULT_GALLERY_IMGS[i];
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+        }
+      } catch (e) {}
+    }
+
+    function formatPKR(amount) {
+      return 'PKR ' + Math.round(amount).toLocaleString('en-PK');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2600);
+    }
+
+    /* ============================================================
+       IMAGE COMPRESSION + SAVE
+       ============================================================ */
+    function compressImageFile(file, maxWidth = 900, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            try {
+              const scale = Math.min(1, maxWidth / img.width);
+              const w = Math.max(1, Math.round(img.width * scale));
+              const h = Math.max(1, Math.round(img.height * scale));
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#1a0f0c';
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            } catch (err) { reject(err); }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function saveProductPhoto(productId, dataUrl) {
+      const p = store.products.find(x => x.id === productId);
+      if (!p) return;
+      p.friedImg = dataUrl;
+      p.frozenImg = dataUrl;
+      await idbSetPhoto(productId, dataUrl);
+      saveStore();
+      renderProducts();
+      showToast(`✅ ${p.name} photo saved permanently!`);
+    }
+
+    function promptProductPhoto(productId) {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+      input.onchange = async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          showToast('Please choose an image file.');
+          return;
+        }
+        try {
+          showToast('⏳ Compressing & saving photo...');
+          const dataUrl = await compressImageFile(file, 900, 0.82);
+          await saveProductPhoto(productId, dataUrl);
+        } catch (err) {
+          showToast('Could not load that image. Try another photo.');
+        }
+      };
+      input.click();
+    }
+
+    /* ============================================================
+       ABOUT PHOTO
+       ============================================================ */
+    function renderAbout() {
+      const img = document.getElementById('about-img');
+      const fb = document.getElementById('about-fallback');
+      const badge = document.getElementById('about-saved-badge');
+      if (!img) return;
+      img.src = store.aboutImg || DEFAULT_ABOUT_IMG;
+      img.style.display = '';
+      if (fb) fb.style.display = 'none';
+      if (badge) {
+        if (store.aboutImg && store.aboutImg.startsWith('data:image')) badge.classList.remove('hidden');
+        else badge.classList.add('hidden');
+      }
+    }
+
+    function promptAboutPhoto() {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+      input.onchange = async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          showToast('Please choose an image file.');
+          return;
+        }
+        try {
+          showToast('⏳ Compressing & saving About photo...');
+          const dataUrl = await compressImageFile(file, 1000, 0.82);
+          store.aboutImg = dataUrl;
+          await idbSetPhoto(ABOUT_ID, dataUrl);
+          saveStore();
+          renderAbout();
+          showToast('✅ About photo saved permanently!');
+        } catch (err) {
+          showToast('Could not load that image. Try another photo.');
+        }
+      };
+      input.click();
+    }
+
+    /* ============================================================
+       GALLERY PHOTOS (5)
+       ============================================================ */
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = store.gallery.map(item => {
+        const isSaved = item.img && item.img.startsWith('data:image');
+        return `
+        <div class="group relative rounded-2xl overflow-hidden shadow-warm aspect-square bg-gradient-to-br from-choco via-burgundy to-choco">
+          <img
+            src="${item.img}"
+            onerror="productImgError(this)"
+            alt="${item.caption}"
+            class="w-full h-full object-cover img-zoom cursor-pointer"
+            onclick="openLightbox(this.src, '${item.caption.replace(/'/g, "\\'")}')"
+          />
+          <button onclick="promptGalleryPhoto('${item.id}')" class="absolute top-3 right-3 z-20 bg-cream/95 hover:bg-gold text-choco text-[10px] font-bold px-2.5 py-1 rounded-full border border-cream-border shadow transition-colors">
+            📷 Your photo
+          </button>
+          ${isSaved ? `<span class="absolute bottom-3 left-3 z-20 bg-green-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-full shadow">✅ Saved</span>` : ''}
+          <div class="img-fallback absolute inset-0 flex-col items-center justify-center gap-2 p-3 text-center text-cream">
+            <span class="text-3xl">📷</span>
+            <p class="text-xs font-semibold">${item.caption}</p>
+            <button onclick="promptGalleryPhoto('${item.id}')" class="bg-gold hover:bg-gold-light text-choco font-bold px-3 py-1.5 rounded-full text-[11px] shadow">
+              Choose your photo
+            </button>
+            <p class="text-[10px] text-cream/70 max-w-[180px]">Select the gallery image from your device</p>
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-choco/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 pointer-events-none">
+            <span class="text-cream text-xs sm:text-sm font-semibold">${item.caption}</span>
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    function promptGalleryPhoto(galleryId) {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+      input.onchange = async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          showToast('Please choose an image file.');
+          return;
+        }
+        try {
+          showToast('⏳ Compressing & saving gallery photo...');
+          const dataUrl = await compressImageFile(file, 900, 0.82);
+          const item = store.gallery.find(g => g.id === galleryId);
+          if (!item) return;
+          item.img = dataUrl;
+          await idbSetPhoto(galleryId, dataUrl);
+          saveStore();
+          renderGallery();
+          showToast(`✅ Gallery photo saved permanently!`);
+        } catch (err) {
+          showToast('Could not load that image. Try another photo.');
+        }
+      };
+      input.click();
+    }
+
+    window.promptProductPhoto = promptProductPhoto;
+    window.promptAboutPhoto = promptAboutPhoto;
+    window.promptGalleryPhoto = promptGalleryPhoto;
+
+    /* ============================================================
+       IMAGE ERROR HANDLING
+       ============================================================ */
+    function productImgError(imgEl) {
+      imgEl.style.display = 'none';
+      const wrap = imgEl.parentElement;
+      if (!wrap) return;
+      const fb = wrap.querySelector('.img-fallback');
+      if (fb) fb.style.display = 'flex';
+    }
+    window.productImgError = productImgError;
+
+    /* ============================================================
+       RENDER PRODUCTS
+       ============================================================ */
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      grid.innerHTML = store.products.map(p => {
+        const st = cardState[p.id];
+        const unitPrice = p.basePrice;
+        const imgUrl = st.mode === 'fried' ? p.friedImg : p.frozenImg;
+        const hasDistinctFrozen = p.frozenImg && p.friedImg && p.frozenImg !== p.friedImg;
+        const imgClass = (st.mode === 'frozen' && hasDistinctFrozen) ? 'frozen-filter' : '';
+        const isSaved = p.friedImg && p.friedImg.startsWith('data:image');
+
+        return `
+          <article class="group bg-cream rounded-[2rem] border border-cream-border shadow-warm overflow-hidden flex flex-col">
+            <div class="relative h-64 sm:h-72 overflow-hidden bg-gradient-to-br from-choco via-burgundy to-choco">
+              <img
+                src="${imgUrl}"
+                onerror="productImgError(this)"
+                alt="${p.name} - ${st.mode === 'fried' ? 'Fried & Ready' : 'Frozen Unfried'}"
+                class="w-full h-full object-cover img-zoom ${imgClass}"
+              />
+
+              <button onclick="promptProductPhoto('${p.id}')" class="absolute top-4 right-4 z-20 bg-cream/95 hover:bg-gold text-choco text-[11px] font-bold px-3 py-1.5 rounded-full border border-cream-border shadow-md transition-colors" title="Set photo for ${p.name}">
+                📷 Your photo
+              </button>
+
+              ${isSaved ? `
+              <span class="absolute bottom-4 left-4 z-20 bg-green-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow">
+                ✅ Photo saved
+              </span>` : ''}
+
+              <div class="img-fallback absolute inset-0 flex-col items-center justify-center gap-3 p-4 text-center text-cream">
+                <span class="text-4xl">📷</span>
+                <p class="text-xs font-semibold">${p.name} photo not loaded</p>
+                <button onclick="promptProductPhoto('${p.id}')" class="bg-gold hover:bg-gold-light text-choco font-bold px-4 py-2 rounded-full text-xs shadow-md transition-colors">
+                  Choose your photo
+                </button>
+                <p class="text-[10px] text-cream/70 max-w-[200px]">Select the uploaded ${p.name} image from your device</p>
+              </div>
+
+              <div class="absolute top-4 left-4 bg-choco/80 backdrop-blur-sm text-gold text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full z-10">
+                ${st.mode === 'fried' ? '🔥 Fried & Ready' : '❄️ Frozen Unfried'}
+              </div>
+              <div class="absolute bottom-4 right-4 flex bg-cream/95 p-1 rounded-full shadow-md border border-cream-border z-10">
+                <button onclick="setProductMode('${p.id}', 'fried')" class="px-3 py-1 rounded-full text-xs font-bold transition-colors ${st.mode === 'fried' ? 'bg-orange text-cream' : 'text-choco-muted hover:text-choco'}">
+                  Fried
+                </button>
+                <button onclick="setProductMode('${p.id}', 'frozen')" class="px-3 py-1 rounded-full text-xs font-bold transition-colors ${st.mode === 'frozen' ? 'bg-burgundy text-cream' : 'text-choco-muted hover:text-choco'}">
+                  Frozen
+                </button>
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-serif text-xl sm:text-2xl font-bold text-burgundy leading-tight">${p.name}</h3>
+                  <div class="text-right shrink-0">
+                    <span class="block text-xl font-extrabold text-orange">${formatPKR(unitPrice)}</span>
+                    <span class="text-[10px] font-bold uppercase text-burgundy bg-gold/25 px-2 py-0.5 rounded-full inline-block mt-0.5">${p.packLabel}</span>
+                  </div>
+                </div>
+
+                <p class="mt-3 text-sm text-choco-muted leading-relaxed">${p.description}</p>
+
+                <ul class="mt-4 grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs font-medium text-choco">
+                  ${p.features.map(f => `
+                    <li class="flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>
+                      <span>${f}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-cream-border space-y-4">
+                <div class="flex items-center justify-between gap-3">
+                  <span class="text-xs font-bold text-choco bg-cream-soft border border-cream-border px-3 py-2 rounded-xl">
+                    Rs. ${unitPrice} / 12 Pack
+                  </span>
+
+                  <div class="inline-flex items-center rounded-xl border border-cream-border bg-cream-soft">
+                    <button onclick="changeProductQty('${p.id}', -1)" class="px-3 py-1.5 font-bold text-choco hover:text-orange">−</button>
+                    <span class="px-2.5 text-sm font-bold text-choco">${st.qty}</span>
+                    <button onclick="changeProductQty('${p.id}', 1)" class="px-3 py-1.5 font-bold text-choco hover:text-orange">+</button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <button onclick="addToCart('${p.id}')" class="bg-orange hover:bg-burgundy text-cream font-bold py-3 rounded-xl text-sm shadow-sm transition-colors">
+                    Add to Cart
+                  </button>
+                  <button onclick="orderSingleWhatsApp('${p.id}')" class="bg-[#25D366]/15 hover:bg-[#25D366] text-[#177a3c] hover:text-white border border-[#25D366]/40 font-bold py-3 rounded-xl text-sm transition-colors">
+                    Order on WhatsApp
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setProductMode(id, mode) {
+      cardState[id].mode = mode;
+      renderProducts();
+    }
+    function changeProductQty(id, delta) {
+      cardState[id].qty = Math.max(1, cardState[id].qty + delta);
+      renderProducts();
+    }
+
+    function addToCart(id) {
+      const p = store.products.find(x => x.id === id);
+      const st = cardState[id];
+      const packLabel = p.packLabel || 'Pack of 12';
+      const unitPrice = p.basePrice;
+      const key = `${id}__${packLabel}`;
+      const existing = cart.find(item => item.key === key);
+      if (existing) existing.qty += st.qty;
+      else cart.push({ key, id, name: p.name, packLabel, unitPrice, qty: st.qty });
+      st.qty = 1;
+      updateCartUI();
+      renderProducts();
+      showToast(`${p.name} (${packLabel}) added to cart!`);
+    }
+
+    function orderSingleWhatsApp(id) {
+      const p = store.products.find(x => x.id === id);
+      const st = cardState[id];
+      const packLabel = p.packLabel || 'Pack of 12';
+      const unitPrice = p.basePrice;
+      const total = unitPrice * st.qty;
+      const msg = `Assalam-o-Alaikum Fryza Feast!\nI would like to order:\n- ${p.name} (${packLabel}) x ${st.qty} = ${formatPKR(total)}\n\nPlease confirm availability and delivery.`;
+      openWhatsAppInquiry(msg);
+    }
+
+    function openWhatsAppInquiry(message) {
+      const num = (store.whatsappNumber || '923308156144').replace(/\D/g, '');
+      const url = `https://wa.me/${num}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById('cart-badge').textContent = totalCount;
+
+      const list = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-12 text-choco-soft">
+            <div class="text-4xl mb-3">🥟</div>
+            <p class="font-semibold text-choco">Your cart is empty</p>
+            <p class="text-xs mt-1">Add delicious frozen snacks to get started.</p>
+          </div>
+        `;
+        document.getElementById('cart-subtotal').textContent = 'PKR 0';
+        return;
+      }
+
+      let subtotal = 0;
+      list.innerHTML = cart.map((item, idx) => {
+        const lineTotal = item.unitPrice * item.qty;
+        subtotal += lineTotal;
+        return `
+          <div class="bg-cream-soft rounded-2xl p-4 border border-cream-border flex items-center justify-between gap-3">
+            <div>
+              <h4 class="font-serif font-bold text-burgundy text-sm">${item.name}</h4>
+              <p class="text-xs text-choco-soft">${item.packLabel} • ${formatPKR(item.unitPrice)} each</p>
+              <p class="text-xs font-bold text-orange mt-1">${formatPKR(lineTotal)}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="inline-flex items-center rounded-lg border border-cream-border bg-cream">
+                <button onclick="updateCartItem(${idx}, -1)" class="px-2 py-1 text-xs font-bold">−</button>
+                <span class="px-2 text-xs font-bold">${item.qty}</span>
+                <button onclick="updateCartItem(${idx}, 1)" class="px-2 py-1 text-xs font-bold">+</button>
+              </div>
+              <button onclick="removeCartItem(${idx})" class="text-choco-soft hover:text-burgundy p-1" aria-label="Remove item">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('cart-subtotal').textContent = formatPKR(subtotal);
+    }
+
+    function updateCartItem(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+    function removeCartItem(idx) {
+      cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function openCart() {
+      document.getElementById('cart-overlay').classList.remove('hidden');
+      setTimeout(() => document.getElementById('cart-overlay').classList.remove('opacity-0'), 10);
+      document.getElementById('cart-drawer').classList.remove('translate-x-full');
+    }
+    function closeCart() {
+      document.getElementById('cart-overlay').classList.add('opacity-0');
+      document.getElementById('cart-drawer').classList.add('translate-x-full');
+      setTimeout(() => document.getElementById('cart-overlay').classList.add('hidden'), 300);
+    }
+
+    function placeWhatsAppOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        showToast('Please add at least one item to your cart.');
+        return;
+      }
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+      const notes = document.getElementById('cust-notes').value.trim();
+
+      const subtotal = cart.reduce((acc, i) => acc + i.unitPrice * i.qty, 0);
+      const itemLines = cart.map(i => `• ${i.name} (${i.packLabel}) x ${i.qty} = ${formatPKR(i.unitPrice * i.qty)}`).join('\n');
+
+      const msg = [
+        `*NEW ORDER – FRYZA FEAST*`, ``,
+        `*Items:*`, itemLines, ``,
+        `*Total Amount:* ${formatPKR(subtotal)}`, ``,
+        `*Customer Details:*`,
+        `Name: ${name}`, `Contact: ${phone}`, `Address: ${address}`,
+        notes ? `Notes: ${notes}` : ''
+      ].filter(Boolean).join('\n');
+
+      openWhatsAppInquiry(msg);
+      closeCart();
+      document.getElementById('confirm-modal').classList.remove('hidden');
+      document.getElementById('confirm-modal').classList.add('flex');
+      cart = [];
+      updateCartUI();
+      e.target.reset();
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      document.getElementById('confirm-modal').classList.remove('flex');
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      document.getElementById('lightbox').classList.remove('hidden');
+      document.getElementById('lightbox').classList.add('flex');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+      document.getElementById('lightbox').classList.remove('flex');
+    }
+
+    function renderReviews() {
+      document.getElementById('reviews-list').innerHTML = reviews.map(r => `
+        <div class="bg-cream-soft rounded-3xl p-6 border border-cream-border flex flex-col justify-between">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${r.isPlaceholder ? 'bg-choco/10 text-choco-soft' : 'bg-gold/30 text-burgundy'}">
+              ${r.isPlaceholder ? 'Placeholder' : 'Preview Review'}
+            </span>
+            <p class="mt-4 text-sm text-choco-muted leading-relaxed italic">"${r.text}"</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-cream-border">
+            <p class="font-serif font-bold text-burgundy text-sm">${r.name}</p>
+            <p class="text-[11px] text-choco-soft">${r.product}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function submitReview(e) {
+      e.preventDefault();
+      const name = document.getElementById('rev-name').value.trim();
+      const product = document.getElementById('rev-product').value;
+      const text = document.getElementById('rev-text').value.trim();
+      reviews.unshift({ name, product, text, isPlaceholder: false });
+      renderReviews();
+      e.target.reset();
+      showToast('Thank you! Review preview added.');
+    }
+
+    function renderContact() {
+      document.getElementById('contact-phone-display').textContent = store.phoneDisplay;
+      document.getElementById('contact-email-display').textContent = store.email;
+      document.getElementById('contact-location-display').textContent = store.location;
+    }
+
+    function openAdminModal() {
+      document.getElementById('admin-whatsapp').value = store.whatsappNumber;
+      document.getElementById('admin-phone').value = store.phoneDisplay;
+      document.getElementById('admin-email').value = store.email;
+      document.getElementById('admin-location').value = store.location;
+
+      document.getElementById('admin-products-list').innerHTML = store.products.map((p, idx) => `
+        <div class="bg-cream-soft p-4 rounded-xl border border-cream-border space-y-3">
+          <div class="flex items-center justify-between gap-4">
+            <span class="text-sm font-bold text-choco">${p.name}</span>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-choco-soft">PKR</span>
+              <input type="number" id="admin-price-${idx}" value="${p.basePrice}" min="50" class="w-24 px-3 py-1.5 rounded-lg bg-cream border border-cream-border text-sm font-bold text-burgundy" />
+            </div>
+          </div>
+          <div class="pt-2 border-t border-cream-border/70 flex items-center gap-2">
+            <label class="cursor-pointer inline-flex items-center justify-center gap-1.5 bg-burgundy hover:bg-orange text-cream text-xs font-bold px-3.5 py-2 rounded-lg transition-colors">
+              <span>📷 Set Photo for ${p.name}</span>
+              <input type="file" accept="image/*" class="hidden" onchange="handleAdminProductPhoto(event, ${idx})" />
+            </label>
+            ${p.friedImg && p.friedImg.startsWith('data:image') ? `<span class="text-[11px] font-bold text-green-700 bg-green-100 px-2 py-1 rounded-full">✅ Saved</span>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      const mediaHtml = [
+        `<div class="bg-cream-soft p-4 rounded-xl border border-cream-border flex items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-bold text-choco">About Fryza Feast Photo</p>
+            <p class="text-[11px] text-choco-soft">Main image in the About section</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="cursor-pointer inline-flex items-center justify-center gap-1.5 bg-burgundy hover:bg-orange text-cream text-xs font-bold px-3.5 py-2 rounded-lg transition-colors">
+              <span>📷 Upload</span>
+              <input type="file" accept="image/*" class="hidden" onchange="handleAdminAboutPhoto(event)" />
+            </label>
+            ${store.aboutImg && store.aboutImg.startsWith('data:image') ? `<span class="text-[11px] font-bold text-green-700 bg-green-100 px-2 py-1 rounded-full">✅ Saved</span>` : ''}
+          </div>
+        </div>`,
+        ...store.gallery.map((g, idx) => `
+          <div class="bg-cream-soft p-4 rounded-xl border border-cream-border flex items-center justify-between gap-3">
+            <div>
+              <p class="text-sm font-bold text-choco">Gallery Photo ${idx + 1}</p>
+              <p class="text-[11px] text-choco-soft">${g.caption}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="cursor-pointer inline-flex items-center justify-center gap-1.5 bg-burgundy hover:bg-orange text-cream text-xs font-bold px-3.5 py-2 rounded-lg transition-colors">
+                <span>📷 Upload</span>
+                <input type="file" accept="image/*" class="hidden" onchange="handleAdminGalleryPhoto(event, ${idx})" />
+              </label>
+              ${g.img && g.img.startsWith('data:image') ? `<span class="text-[11px] font-bold text-green-700 bg-green-100 px-2 py-1 rounded-full">✅ Saved</span>` : ''}
+            </div>
+          </div>
+        `)
+      ].join('');
+      document.getElementById('admin-media-list').innerHTML = mediaHtml;
+
+      document.getElementById('admin-modal').classList.remove('hidden');
+      document.getElementById('admin-modal').classList.add('flex');
+    }
+
+    async function handleAdminProductPhoto(event, idx) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        showToast('⏳ Saving photo...');
+        const dataUrl = await compressImageFile(file, 900, 0.82);
+        await saveProductPhoto(store.products[idx].id, dataUrl);
+      } catch (e) {
+        showToast('Could not save that image.');
+      }
+    }
+
+    async function handleAdminAboutPhoto(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        showToast('⏳ Saving About photo...');
+        const dataUrl = await compressImageFile(file, 1000, 0.82);
+        store.aboutImg = dataUrl;
+        await idbSetPhoto(ABOUT_ID, dataUrl);
+        saveStore();
+        renderAbout();
+        openAdminModal();
+        showToast('✅ About photo saved permanently!');
+      } catch (e) {
+        showToast('Could not save that image.');
+      }
+    }
+
+    async function handleAdminGalleryPhoto(event, idx) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        showToast('⏳ Saving gallery photo...');
+        const dataUrl = await compressImageFile(file, 900, 0.82);
+        if (!store.gallery[idx]) return;
+        store.gallery[idx].img = dataUrl;
+        await idbSetPhoto(store.gallery[idx].id, dataUrl);
+        saveStore();
+        renderGallery();
+        openAdminModal();
+        showToast('✅ Gallery photo saved permanently!');
+      } catch (e) {
+        showToast('Could not save that image.');
+      }
+    }
+    window.handleAdminProductPhoto = handleAdminProductPhoto;
+    window.handleAdminAboutPhoto = handleAdminAboutPhoto;
+    window.handleAdminGalleryPhoto = handleAdminGalleryPhoto;
+
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+      document.getElementById('admin-modal').classList.remove('flex');
+    }
+
+    function saveAdminSettings() {
+      store.whatsappNumber = document.getElementById('admin-whatsapp').value.trim() || '923308156144';
+      store.phoneDisplay = document.getElementById('admin-phone').value.trim();
+      store.email = document.getElementById('admin-email').value.trim();
+      store.location = document.getElementById('admin-location').value.trim();
+      store.products.forEach((p, idx) => {
+        const val = Number(document.getElementById(`admin-price-${idx}`).value);
+        if (!isNaN(val) && val > 0) p.basePrice = val;
+      });
+      saveStore();
+      renderProducts();
+      renderGallery();
+      renderAbout();
+      renderContact();
+      closeAdminModal();
+      showToast('Store settings saved!');
+    }
+
+    async function resetStoreDefaults() {
+      store = JSON.parse(JSON.stringify(DEFAULT_STORE));
+      saveStore();
+      for (const p of store.products) await idbSetPhoto(p.id, '');
+      await idbSetPhoto(ABOUT_ID, '');
+      for (const id of GALLERY_IDS) await idbSetPhoto(id, '');
+      renderProducts();
+      renderGallery();
+      renderAbout();
+      renderContact();
+      closeAdminModal();
+      showToast('Store reset to defaults.');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+      document.getElementById('menu-icon-open').classList.toggle('hidden');
+      document.getElementById('menu-icon-close').classList.toggle('hidden');
+    }
+
+    async function initApp() {
+      for (const p of store.products) {
+        const savedPhoto = await idbGetPhoto(p.id);
+        if (savedPhoto && savedPhoto.startsWith('data:image')) {
+          p.friedImg = savedPhoto;
+          p.frozenImg = savedPhoto;
+        } else if (p.friedImg && p.friedImg.startsWith('data:image')) {
+          await idbSetPhoto(p.id, p.friedImg);
+        }
+      }
+      const savedAbout = await idbGetPhoto(ABOUT_ID);
+      if (savedAbout && savedAbout.startsWith('data:image')) {
+        store.aboutImg = savedAbout;
+      } else if (store.aboutImg && store.aboutImg.startsWith('data:image')) {
+        await idbSetPhoto(ABOUT_ID, store.aboutImg);
+      }
+      for (let i = 0; i < store.gallery.length; i++) {
+        const g = store.gallery[i];
+        const savedG = await idbGetPhoto(g.id);
+        if (savedG && savedG.startsWith('data:image')) {
+          g.img = savedG;
+        } else if (g.img && g.img.startsWith('data:image')) {
+          await idbSetPhoto(g.id, g.img);
+        }
+      }
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+      renderProducts();
+      renderGallery();
+      renderAbout();
+      renderReviews();
+      renderContact();
+      updateCartUI();
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
